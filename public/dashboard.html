@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Customer Dashboard</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<h1>Welcome</h1>
+
+<p id="user"></p>
+
+<h2>Track Order</h2>
+
+<input id="orderId" placeholder="Enter order ID">
+
+<button onclick="track()">Track</button>
+
+<div id="status"></div>
+
+<script>
+
+document.getElementById("user").innerText =
+"Logged in as "+localStorage.getItem("user")
+
+async function track(){
+
+const id=document.getElementById("orderId").value
+
+const res=await fetch(`/api/tracking?id=${id}`)
+
+const data=await res.json()
+
+document.getElementById("status").innerHTML=
+JSON.stringify(data)
+
+}
+
+</script>
+
+</body>
+
+</html>

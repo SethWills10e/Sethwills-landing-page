@@ -1,0 +1,9 @@
+{
+"name":"sethwills-platform",
+"version":"1.0.0",
+"description":"Sethwills merch and lessons platform",
+"dependencies":{
+"nodemailer":"^6.9.0",
+"node-fetch":"^3.3.2"
+}
+}

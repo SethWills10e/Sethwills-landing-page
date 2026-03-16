@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Sethwills Admin</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<h1>Admin Dashboard</h1>
+
+<h2>Orders</h2>
+
+<button onclick="loadOrders()">Load Orders</button>
+
+<div id="orders"></div>
+
+
+<h2>Inventory</h2>
+
+<button onclick="loadInventory()">Load Inventory</button>
+
+<div id="inventory"></div>
+
+
+<h2>Sales Analytics</h2>
+
+<button onclick="loadAnalytics()">Load Analytics</button>
+
+<p id="sales"></p>
+
+<p id="orderCount"></p>
+
+
+<script>
+
+async function loadOrders(){
+
+const res = await fetch("/api/orders")
+
+const data = await res.json()
+
+document.getElementById("orders").innerHTML =
+JSON.stringify(data,null,2)
+
+}
+
+
+async function loadInventory(){
+
+const res = await fetch("/api/inventory")
+
+const data = await res.json()
+
+document.getElementById("inventory").innerHTML =
+JSON.stringify(data,null,2)
+
+}
+
+
+async function loadAnalytics(){
+
+const res = await fetch("/api/analytics")
+
+const data = await res.json()
+
+document.getElementById("sales").innerHTML =
+"Total Sales: ₦"+data.totalSales
+
+document.getElementById("orderCount").innerHTML =
+"Orders: "+data.orders
+
+}
+
+</script>
+
+</body>
+
+</html>
